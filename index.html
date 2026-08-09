@@ -85,7 +85,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .legend{display:flex;flex-wrap:wrap;gap:9px 18px;margin:2px 0 16px}
 .lg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600}
 .lg .d{width:13px;height:11px;border-radius:3px;flex-shrink:0}
-.gantt-wrap{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow-x:auto}
+.gantt-wrap{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:auto;max-height:72vh}
 .gantt{position:relative;min-width:1200px}
 .gsec{font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px}
 .gsec.be{background:linear-gradient(90deg,var(--navy),transparent 60%),var(--panel2)}
@@ -93,33 +93,35 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .gsec.qc{background:linear-gradient(90deg,var(--orange-d),transparent 60%),var(--panel2)}
 .grow{display:flex;align-items:center;min-height:30px;border-bottom:1px solid var(--border)}
 .grow:hover{background:var(--panel2)}
-.glab{width:250px;flex-shrink:0;padding:5px 12px;font-size:11px;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel);z-index:2}
+.glab{width:250px;flex-shrink:0;padding:5px 12px;font-size:11px;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel);z-index:7}
 .grow:hover .glab{background:var(--panel2)}
 .glab b{display:block;font-size:11.5px;font-weight:700}
 .glab b a{text-decoration:none;color:var(--text)}
 .glab b a:hover{color:var(--orange)}
 .glab span{font-size:9.5px;color:var(--faint)}
 .gtrack{flex:1;position:relative;height:30px}
-.ghead{display:flex;position:relative;height:24px;border-bottom:1px solid var(--border2);background:var(--panel3)}
-.ghlab{width:250px;flex-shrink:0;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel3);z-index:3;font-size:10px;font-weight:800;color:var(--muted);display:flex;align-items:center;padding-left:12px;letter-spacing:.05em}
+.ghead{display:flex;height:24px;border-bottom:1px solid var(--border2);background:var(--panel3);position:sticky;top:0;z-index:6}
+.ghlab{width:250px;flex-shrink:0;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel3);z-index:7;font-size:10px;font-weight:800;color:var(--muted);display:flex;align-items:center;padding-left:12px;letter-spacing:.05em}
 .gmonths{flex:1;position:relative}
 .gmonth{position:absolute;top:0;bottom:0;font-size:9.5px;color:var(--muted);padding:5px;border-left:1px solid var(--border2);white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .gcal-row{display:flex;position:relative;background:var(--panel3)}
-.gcal-row.weeks{height:19px;border-bottom:1px solid var(--border)}
-.gcal-row.days{height:20px;border-bottom:1px solid var(--border2)}
-.ghlab2{width:250px;flex-shrink:0;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel3);z-index:3;display:flex;align-items:center;padding-left:12px;font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
+.gcal-row.weeks{height:19px;border-bottom:1px solid var(--border);position:sticky;top:24px;z-index:6}
+.gcal-row.days{height:20px;border-bottom:1px solid var(--border2);position:sticky;top:43px;z-index:6}
+.ghlab2{width:250px;flex-shrink:0;border-right:1px solid var(--border);position:sticky;left:0;background:var(--panel3);z-index:7;display:flex;align-items:center;padding-left:12px;font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
 .gweek{position:absolute;top:0;bottom:0;font-size:8.5px;color:var(--muted);border-left:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;white-space:nowrap}
 .gday{position:absolute;top:0;bottom:0;font-size:8px;color:var(--faint);border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gday.we{background:var(--panel2);color:var(--faint)}
 .gday.hol{background:var(--hol);color:var(--orange);font-weight:800}
 .gday.m1{border-left:1px solid var(--border2)}
-#gcursor{position:absolute;top:0;bottom:0;width:1px;background:var(--orange);z-index:2;display:none;pointer-events:none}
+#gcursor{position:absolute;top:0;bottom:0;width:1px;background:var(--orange);z-index:8;display:none;pointer-events:none}
 .gcur-lbl{position:absolute;top:1px;left:5px;background:var(--orange);color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .gbar{position:absolute;border-radius:4px;display:flex;align-items:center;padding:0 5px;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .gbar.hollow{background:transparent!important;border:1.4px dashed var(--bug);color:var(--muted)}
-.today{position:absolute;top:0;bottom:0;width:2px;background:var(--today);z-index:4;opacity:.85}
-.today .tl{position:absolute;top:-1px;left:4px;font-size:8px;color:var(--today);font-weight:800;white-space:nowrap}
-.holband{position:absolute;top:0;bottom:0;background:var(--hol);border-left:1px dashed var(--hol-b);border-right:1px dashed var(--hol-b);z-index:1}
+.gcols{position:absolute;top:0;bottom:0;left:250px;right:0;pointer-events:none;z-index:4}
+.todaycol{position:absolute;top:0;bottom:0;width:2px;background:var(--today);z-index:6}
+.tdl{position:absolute;top:1px;left:3px;font-size:8px;color:#fff;background:var(--today);font-weight:800;white-space:nowrap;padding:0 4px;border-radius:3px}
+.holcol{position:absolute;top:0;bottom:0;background:var(--hol);border-left:1px dashed var(--hol-b);border-right:1px dashed var(--hol-b)}
+.holcl{position:absolute;top:28px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;text-orientation:mixed;font-size:8px;color:var(--orange);font-weight:800;white-space:nowrap;letter-spacing:.02em;opacity:.95}
 .msd{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:11px;height:11px;border:2px solid;border-radius:2px;background:var(--panel);z-index:3}
 .msl{position:absolute;top:2px;font-size:8.5px;font-weight:800;white-space:nowrap;transform:translateX(-50%)}
 .rel-block{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
@@ -224,7 +226,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
       <div class="rel-cards" id="homeRel"></div>
       <div class="sec-t">Critical Path &amp; Open Items</div>
       <div class="notes">
-        <div class="note crit"><span class="ni">◆</span><span><b>Mobile is the critical path — and now carries the fixes.</b> One iOS + one Android stream runs the 8 epics back-to-back, and each epic's <b>2-day fix</b> must finish before the next epic starts. Because mobile also waits on QC execution before fixing, the fixes + execution-waits sit on the critical path and push every release out. A second dev per platform (parallel epics) is the biggest lever to pull dates back.</span></div>
+        <div class="note crit"><span class="ni">◆</span><span><b>Mobile is the shared bottleneck.</b> One mobile team both builds and fixes: it develops the next epic while QC tests the current one, then pauses the build to do that epic's 2-day (post-exec) and 1-day (post-retest) fixes before resuming. Because fixes and dev share the same team, every fix nudges the whole build stream out. A second dev per platform (parallel epics) is the biggest lever to pull dates in.</span></div>
         <div class="note warn"><span class="ni">⚠</span><span><b>Mastercard SDK — Epic 4.</b> All 3 payment stories are blocked until the SDK arrives. Epics 3 &amp; 5 are isolated so they build/QC-close against the BE ticket-generation workaround meanwhile.</span></div>
         <div class="note info"><span class="ni">◷</span><span><b>BE readiness &amp; METRO-14 consent.</b> In the sequential plan BE readiness (through 20 Aug) lands well before mobile reaches those epics, so BE no longer binds. METRO-14 (consent storage, awaiting the National Transportation Authority) is the one open item with no date.</span></div>
       </div>
@@ -235,7 +237,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
       <div class="legend" id="ganttLegend"></div>
       <div class="gantt-wrap"><div class="gantt" id="ganttChart"></div></div>
       <div class="notes" style="margin-top:16px">
-        <div class="note info"><span class="ni">ℹ</span><span><b>Mobile is one stream and the 2d fix lives on it.</b> Per epic: dev → QC <b>Execution</b> → mobile does the <b>+2d fix</b> (QC idle in that gap) → QC <b>Retest</b> → <b>+2d</b> buffer = delivery. The next epic's dev can't start until the current fix is done, so each fix pushes every later epic's build and its QC availability. QC stays a single serial resource (TC-prep / Exec / Retest never overlap).</span></div>
+        <div class="note info"><span class="ni">ℹ</span><span><b>Two resources, day-by-day.</b> <b>Mobile</b> = Dev → 2d fix (after Exec) → 1d fix (after Retest); it builds the next epic during QC and <b>pauses</b> to fix the moment QC hands work back (dev bars fragment where that happens). <b>QC</b> = TC-prep → Exec → Retest, never overlapping. The <b>+2d buffer is a global freeze</b> — no mobile or QC work on any epic during it. Holidays are non-working for both and shown as full-height blocked columns.</span></div>
         <div class="note warn"><span class="ni">⛱</span><span><b>Egyptian public holidays are excluded from all counts</b> (orange bands / highlighted days): 25 Aug (Prophet's Birthday), 8 Oct (Armed Forces Day, moved to Thu), 7 Jan (Coptic Christmas), 28 Jan (Revolution/Police Day, moved to Thu). Fri–Sat is the weekend. Note: Ramadan (~18 Feb–19 Mar 2027) overlaps the store-submission window and typically shortens working hours — not modelled here.</span></div>
       </div>
     </section>
@@ -298,47 +300,54 @@ const EPICS=[
 ];
 const JIRA='https://trianglz.atlassian.net/browse/';
 
-/* Two-resource schedule. MOBILE (one stream): dev[i] then +3d fix[i] (after QC exec finds bugs),
-   and dev[i+1] cannot start until fix[i] is done — so the fix pushes every downstream epic.
-   QC (one serial stream): TC-prep / Execution / Retesting never overlap; QC is idle during the fix.
-   List scheduler: at each step take the earliest-startable ready task; tie -> Retest>Exec>fix>dev>TC-prep. */
+/* Two real resources, day-by-day, preemptive.
+   MOBILE (one team): Development + 2d fix (after QC Exec) + 1d fix (after QC Retest). It builds the next epic
+   while QC tests the current one, and PAUSES its build to do a fix the moment QC hands one back, then resumes.
+   QC (one resource): TC-prep, Execution, Retest only (never overlap). Buffer = +2d slack before delivery.
+   Holidays are non-working for BOTH. */
 const cd=m=>Math.ceil(m/180-1e-9);
 EPICS.forEach(e=>{e.beReady=new Date(e.be[0],e.be[1],e.be[2]);e.devDays=Math.max(e.ios,e.and);
   e.tcD=cd(e.tcs);e.exD=cd(e.exec);e.rtD=cd(e.retest);e.qcDays=(e.exec+e.retest+e.tcs)/D180;});
-const S={}, epN=i=>EPICS[i-1], N=EPICS.length;
-const has=(k,i)=>(k+i) in S;
-function ready(k,i){ if(k==='dev')return i===1||has('fix',i-1); if(k==='tc')return has('dev',i);
-  if(k==='ex')return has('dev',i)&&has('tc',i); if(k==='fix')return has('ex',i); return has('fix',i); }
-function rls(k,i){const e=epN(i);
-  if(k==='dev')return i===1?maxD(T0,e.beReady):maxD(S['fix'+(i-1)].end,e.beReady);
-  if(k==='tc') return S['dev'+i].start;
-  if(k==='ex') return maxD(S['dev'+i].end,S['tc'+i].end);
-  if(k==='fix')return S['ex'+i].end;
-  return S['fix'+i].end; }
-function dur(k,i){const e=epN(i);return k==='dev'?e.devDays:k==='tc'?e.tcD:k==='ex'?e.exD:k==='fix'?2:e.rtD;}
-const isMob=k=>k==='dev'||k==='fix';
-const PRIO={rt:1,ex:2,fix:3,dev:4,tc:5}, KINDS=['dev','tc','ex','fix','rt'];
-let mobFree=new Date(T0), qcFree=new Date(T0), guard=0;
-while(guard++<800){
-  const cand=[];
-  for(let i=1;i<=N;i++)for(const k of KINDS){
-    if(has(k,i)||!ready(k,i))continue;
-    const rf=isMob(k)?mobFree:qcFree, es=nextWork(maxD(rls(k,i),rf));
-    cand.push({es,prio:PRIO[k],i,k});
-  }
-  if(!cand.length)break;
-  cand.sort((a,b)=>(a.es-b.es)||(a.prio-b.prio)||(a.i-b.i));
-  const c=cand[0], start=c.es, end=addWork(start,dur(c.k,c.i));
-  S[c.k+c.i]={start,end};
-  if(isMob(c.k))mobFree=new Date(end); else qcFree=new Date(end);
-}
+const TK={};
 EPICS.forEach(e=>{const i=e.n;
-  e.start=S['dev'+i].start; e.iosEnd=addWork(e.start,e.ios); e.andEnd=addWork(e.start,e.and); e.mobDeliv=S['dev'+i].end;
-  e.tcStart=S['tc'+i].start; e.tcEnd=S['tc'+i].end;
-  e.execStart=S['ex'+i].start; e.execEnd=S['ex'+i].end;
-  e.fixStart=S['fix'+i].start; e.fixEnd=S['fix'+i].end;
-  e.retestStart=S['rt'+i].start; e.retestEnd=S['rt'+i].end;
-  e.delivery=addWork(e.retestEnd,2);
+  TK['dev'+i]={rem:e.devDays,done:false,days:[]}; TK['tc'+i]={rem:e.tcD,done:false,days:[]};
+  TK['ex'+i]={rem:e.exD,done:false,days:[]}; TK['f2'+i]={rem:2,done:false,days:[]};
+  TK['rt'+i]={rem:e.rtD,done:false,days:[]}; TK['f1'+i]={rem:1,done:false,days:[]}; TK['bf'+i]={rem:2,done:false,days:[]};});
+const doneT=(k,i)=>TK[k+i].done, startedT=(k,i)=>TK[k+i].days.length>0;
+function mobReady(k,i,day){const e=EPICS[i-1];
+  if(k==='dev'){ if(i>1&&!doneT('dev',i-1))return false; return day>=nextWork(e.beReady); }
+  if(k==='f2')return doneT('ex',i);
+  return doneT('rt',i); } // f1
+function qcReady(k,i){
+  if(k==='tc')return startedT('dev',i);
+  if(k==='ex')return doneT('dev',i)&&doneT('tc',i);
+  return doneT('f2',i); }
+const MOBP=[['f1',0],['f2',1],['dev',2]], QCP=[['rt',0],['ex',1],['tc',2]];
+function pick(day,list,readyFn){let best=null;
+  for(let i=1;i<=EPICS.length;i++)for(const kp of list){const k=kp[0],t=TK[k+i];
+    if(t.rem>0&&!t.done&&readyFn(k,i,day)){const key=kp[1]*100+i; if(best===null||key<best.key)best={key,k,i};}}
+  return best;}
+let day=nextWork(new Date(T0)), guard=0;
+while(guard++<4000 && !EPICS.every(e=>TK['bf'+e.n].done)){
+  if(isWork(day)){
+    // GLOBAL buffer freeze: if any epic's buffer is ready, it consumes the whole day — mobile AND QC idle
+    let bi=null;
+    for(let i=1;i<=EPICS.length;i++){const t=TK['bf'+i]; if(t.rem>0&&!t.done&&doneT('f1',i)){bi=i;break;}}
+    if(bi!==null){const t=TK['bf'+bi]; t.days.push(new Date(day)); t.rem--; if(t.rem===0)t.done=true;}
+    else {
+      const mt=pick(day,MOBP,mobReady), qt=pick(day,QCP,qcReady);
+      [mt,qt].forEach(sel=>{ if(sel){const t=TK[sel.k+sel.i]; t.days.push(new Date(day)); t.rem--; if(t.rem===0)t.done=true;} });
+    }
+  }
+  day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
+}
+function dayAfter(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);}
+EPICS.forEach(e=>{const i=e.n;
+  e.devDaysArr=TK['dev'+i].days; e.tcDaysArr=TK['tc'+i].days; e.exDaysArr=TK['ex'+i].days;
+  e.f2DaysArr=TK['f2'+i].days; e.rtDaysArr=TK['rt'+i].days; e.f1DaysArr=TK['f1'+i].days; e.bfDaysArr=TK['bf'+i].days;
+  e.iosDaysArr=e.devDaysArr.slice(0,e.ios); e.andDaysArr=e.devDaysArr.slice(0,e.and);
+  e.start=e.devDaysArr[0]; e.mobDeliv=dayAfter(e.devDaysArr[e.devDaysArr.length-1]);
+  e.delivery=e.bfDaysArr[e.bfDaysArr.length-1];
 });
 const R1=EPICS.filter(e=>e.rel==='R1').reduce((m,e)=>maxD(m,e.delivery),new Date(2000,0,1));
 const R2=EPICS.filter(e=>e.rel==='R2').reduce((m,e)=>maxD(m,e.delivery),new Date(2000,0,1));
@@ -391,16 +400,16 @@ function renderHome(){
     <div class="rc-body">${eps}<div class="rc-arrow">View breakdown →</div></div></div>`;}).join('');
 }
 
-const GS=new Date(2026,5,21), GE=new Date(2027,2,31);
+const GS=new Date(2026,5,21), GE=new Date(2027,1,21);
 function pct(d){return((d-GS)/(GE-GS))*100;}
 let ganttDone=false;
 function renderGantt(){
  if(ganttDone)return; ganttDone=true;
- const leg=[['var(--be)','BE — Urban & Mainlines'],['var(--ios)','Mobile — iOS'],['var(--and)','Mobile — Android'],['var(--bug)','Mobile — +2d fix'],['var(--tc)','QC — TC Prep'],['var(--exec)','QC — Execution'],['var(--retest)','QC — Retesting'],['var(--buffer)','Buffer (+2d)']];
+ const leg=[['var(--be)','BE — Urban & Mainlines'],['var(--ios)','Mobile — iOS'],['var(--and)','Mobile — Android'],['var(--tc)','QC — TC Prep'],['var(--exec)','QC — Execution'],['var(--retest)','QC — Retesting'],['var(--bug)','Mobile — fix (2d/1d)'],['var(--buffer)','Buffer (+2d)']];
  document.getElementById('ganttLegend').innerHTML=leg.map(l=>`<span class="lg"><span class="d" style="background:${l[0]}"></span>${l[1]}</span>`).join('')
   +`<span class="lg"><span class="d" style="background:var(--hol);border:1px dashed var(--hol-b)"></span>Holiday</span>`;
  const g=document.getElementById('ganttChart');
- const DAYW=17, LABELW=250;
+ const DAYW=18, LABELW=250;
  const nDays=Math.round((GE-GS)/86400000);
  g.style.width=(LABELW+nDays*DAYW)+'px';
  // months
@@ -417,27 +426,33 @@ function renderGantt(){
  let days='';for(let x=new Date(GS); x<=GE; x.setDate(x.getDate()+1)){const nx=new Date(x);nx.setDate(nx.getDate()+1);
    const we=(x.getDay()===5||x.getDay()===6)?' we':'';const m1=x.getDate()===1?' m1':'';const hd=HOL.has(k(x))?' hol':'';
    days+=`<div class="gday${we}${m1}${hd}" style="left:${pct(x)}%;width:${pct(nx)-pct(x)}%">${x.getDate()}</div>`;}
- let h=`<div class="ghead"><div class="ghlab">TIMELINE</div><div class="gmonths">${months}${overlays()}</div></div>`;
+ let h=`<div class="ghead"><div class="ghlab">TIMELINE</div><div class="gmonths">${months}</div></div>`;
  h+=`<div class="gcal-row weeks"><div class="ghlab2">Week of</div><div class="gmonths">${weeks}</div></div>`;
  h+=`<div class="gcal-row days"><div class="ghlab2">Day</div><div class="gmonths">${days}</div></div>`;
  h+=`<div class="gsec be">Backend — Urban &amp; Mainlines · T₀ 24 Jun 2026</div>`;
  EPICS.forEach(e=>{h+=grow(`<a href="${JIRA+e.ek}" target="_blank">E${e.n} · ${e.nm}</a>`,'BE ready: '+e.bl,bar(BE0,e.beReady,'var(--be)',`E${e.n} · ${e.bl}`));});
- h+=`<div class="gsec mob">Mobile — iOS &amp; Android + 2d fix per epic (one stream; fix gates the next epic's start) · T₀ 4 Aug 2026</div>`;
- EPICS.forEach(e=>{h+=grow(`<a href="${JIRA+e.ek}" target="_blank">E${e.n} · ${e.nm}</a>`,`iOS ${e.ios}d · And ${e.and}d · +3 fix`,
-   bar(e.start,e.iosEnd,'var(--ios)','iOS '+e.ios,4,11)+bar(e.start,e.andEnd,'var(--and)','And '+e.and,16,11)
-   +bar(e.fixStart,e.fixEnd,'var(--bug)','+2 fix',5,20));});
- h+=`<div class="gsec qc">QC — single serial resource · TC-prep fills idle gaps · Exec → (gap = mobile does the 2d fix) → Retest → +2d buffer</div>`;
+ h+=`<div class="gsec mob">Mobile — one team · Dev + 2d fix (post-exec) + 1d fix (post-retest) · builds next epic during QC, pauses for fixes · T₀ 4 Aug 2026</div>`;
  EPICS.forEach(e=>{
-   const b=bar(e.tcStart,e.tcEnd,'var(--tc)','TC prep',6,18,true)
-     +bar(e.execStart,e.execEnd,'var(--exec)','Exec')
-     +bar(e.retestStart,e.retestEnd,'var(--retest)','Retest')
-     +bar(e.retestEnd,e.delivery,'var(--buffer)','+2 buf');
+   const b=segBars(e.iosDaysArr,'var(--ios)','iOS '+e.ios,4,11)
+     +segBars(e.andDaysArr,'var(--and)','And '+e.and,16,11)
+     +segBars(e.f2DaysArr,'var(--bug)','+2 fix',4,22)
+     +segBars(e.f1DaysArr,'var(--bug)','+1 fix',4,22)
+     +segBars(e.bfDaysArr,'var(--buffer)','+2 buf',4,22);
+   h+=grow(`<a href="${JIRA+e.ek}" target="_blank">E${e.n} · ${e.nm}</a>`,`iOS ${e.ios}d · And ${e.and}d`,b);
+ });
+ h+=`<div class="gsec qc">QC — single serial resource · TC-prep · Execution · Retest · +2d buffer (fixes are Mobile's, not QC's)</div>`;
+ EPICS.forEach(e=>{
+   const b=segBars(e.tcDaysArr,'var(--tc)','TC prep',6,18,true)
+     +segBars(e.exDaysArr,'var(--exec)','Exec',6,18)
+     +segBars(e.rtDaysArr,'var(--retest)','Retest',6,18)
+     +segBars(e.bfDaysArr,'var(--buffer)','+2 buf',6,18);
    h+=grow(`E${e.n} · QC`,'Delivery: '+fmt(e.delivery),b);
  });
  h+=`<div class="gsec qc">Overall Regression &amp; Store Submission</div>`;
  h+=grow('Regression · Store prep','R3 delivery → submission (1 month)',bar(R3,STORE,'var(--go)','Full regression · store prep · submission'));
- h+=`<div class="grow" style="min-height:34px"><div class="glab"><b>Release milestones</b></div><div class="gtrack" style="height:34px">${overlays()}${msDiamonds()}</div></div>`;
+ h+=`<div class="grow" style="min-height:34px"><div class="glab"><b>Release milestones</b></div><div class="gtrack" style="height:34px">${msDiamonds()}</div></div>`;
  g.innerHTML=h;
+ g.insertAdjacentHTML('beforeend', buildCols());
  // vertical guideline that follows the viewer, with the calendar date under it
  const gl=document.createElement('div');gl.id='gcursor';gl.innerHTML='<span class="gcur-lbl"></span>';g.appendChild(gl);
  const clbl=gl.querySelector('.gcur-lbl');
@@ -448,7 +463,7 @@ function renderGantt(){
    clbl.textContent=fmtL(dt);clbl.style.transform=(x>g.offsetWidth-150)?'translateX(-100%)':'none';});
  g.addEventListener('mouseleave',()=>{gl.style.display='none';});
 }
-function grow(lab,sub,bars){return `<div class="grow"><div class="glab"><b>${lab}</b><span>${sub}</span></div><div class="gtrack">${overlays()}${bars}</div></div>`;}
+function grow(lab,sub,bars){return `<div class="grow"><div class="glab"><b>${lab}</b><span>${sub}</span></div><div class="gtrack">${bars}</div></div>`;}
 function bar(s,e,color,lbl,top,ht,hollow){
  if(e<=s)e=addWork(s,1);
  const l=pct(s),w=Math.max(pct(e)-pct(s),0.3);
@@ -457,13 +472,24 @@ function bar(s,e,color,lbl,top,ht,hollow){
  const bg=hollow?'':`background:${color};`;
  return `<div class="${cls}" style="left:${l}%;width:${w}%;top:${top}px;height:${ht}px;line-height:${ht}px;${bg}" title="${lbl} | ${fmtL(s)} → ${fmtL(e)}">${lbl}</div>`;
 }
-function overlays(){
- let o='';
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function nwStrict(d){return nextWork(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));}
+function daySeg(days){ // group worked-days into contiguous runs (weekends/holidays kept continuous, preemptions break)
+ if(!days||!days.length)return [];
+ const segs=[]; let st=days[0], pv=days[0];
+ for(let j=1;j<days.length;j++){ if(sameDay(days[j],nwStrict(pv))){pv=days[j];} else {segs.push([st,dayAfter(pv)]);st=days[j];pv=days[j];} }
+ segs.push([st,dayAfter(pv)]); return segs;
+}
+function segBars(days,color,lbl,top,ht,hollow){
+ return daySeg(days).map((sg,idx)=>bar(sg[0],sg[1],color,idx===0?lbl:'',top,ht,hollow)).join('');
+}
+function buildCols(){
+ let s='';
  HOLIDAYS_DISP.forEach(h=>{ if(h.d>=GS&&h.d<=GE){ const nx=new Date(h.d); nx.setDate(nx.getDate()+1);
-   o+=`<div class="holband" style="left:${pct(h.d)}%;width:${pct(nx)-pct(h.d)}%" title="${h.l} — ${fmtL(h.d)}"></div>`; } });
+   s+=`<div class="holcol" style="left:${pct(h.d)}%;width:${pct(nx)-pct(h.d)}%" title="${h.l} — ${fmtL(h.d)}"><span class="holcl">${h.l}</span></div>`; } });
  const t=new Date();
- if(t>=GS&&t<=GE) o+=`<div class="today" style="left:${pct(t)}%"><span class="tl">Today</span></div>`;
- return o;
+ if(t>=GS&&t<=GE) s+=`<div class="todaycol" style="left:${pct(t)}%"><span class="tdl">Today</span></div>`;
+ return `<div class="gcols">${s}</div>`;
 }
 function msDiamonds(){
  const ms=[[R1,'var(--r1)','R1'],[R2,'var(--r2)','R2'],[R3,'var(--r3)','R3'],[STORE,'var(--go)','Store']];
