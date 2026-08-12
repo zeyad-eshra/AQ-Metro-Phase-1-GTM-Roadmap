@@ -178,6 +178,17 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .bchip.due{background:rgba(245,144,31,.14);color:var(--orange);border-color:rgba(245,144,31,.4)}
 .bchip.mob{background:rgba(59,130,196,.14);color:var(--ios);border-color:rgba(59,130,196,.4)}
 .bchip.await{background:rgba(225,29,72,.13);color:var(--today);border-color:rgba(225,29,72,.4)}
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.flow-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:.16s;position:relative;overflow:hidden}
+.flow-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--navy),var(--orange))}
+.flow-card:hover{transform:translateY(-3px);border-color:var(--border2)}
+.flow-top{display:flex;align-items:center;gap:12px}
+.flow-num{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.flow-name{font-size:14.5px;font-weight:800;line-height:1.2}
+.flow-sub{font-size:11.5px;color:var(--muted);line-height:1.5;flex:1}
+.flow-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--orange),#e0612a);color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 14px;border-radius:9px;transition:.14s;box-shadow:0 3px 10px rgba(245,144,31,.28)}
+.flow-cta:hover{filter:brightness(1.06);box-shadow:0 5px 16px rgba(245,144,31,.4)}
+.flow-cta svg{width:15px;height:15px}
 .foot{text-align:center;font-size:10.5px;color:var(--faint);margin-top:26px;padding-top:16px;border-top:1px solid var(--border)}
 @media(max-width:820px){
   .app{flex-direction:column}
@@ -203,6 +214,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
       <div class="nav-item" data-tab="gantt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h11M3 12h16M3 19h8"/></svg>Detailed Gantt</div>
       <div class="nav-item" data-tab="releases"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v5H4zM4 15h16v5H4zM8 9v6"/></svg>Releases Breakdown</div>
       <div class="nav-item" data-tab="epics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Epics Breakdown</div>
+      <div class="nav-item" data-tab="finalui"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>Final UI</div>
     </nav>
     <div class="side-foot">
       <img id="trlogo" class="tr-mark" src="" alt="Developed by TrianglZ">
@@ -251,6 +263,11 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
       <div class="topbar"><div><h2>Epics Breakdown</h2><div class="sub">8 epics · 43 stories · METRO Jira project. Click an epic to expand its stories.</div></div>
       <div class="pills"><span class="pill navy" id="expandAll" style="cursor:pointer">Expand all</span></div></div>
       <div id="epicList"></div>
+    </section>
+
+    <section class="section" id="finalui">
+      <div class="topbar"><div><h2>Final UI</h2><div class="sub">Key app flows — approved UI. Open any flow's full screens (PDF) in Google Drive.</div></div></div>
+      <div class="flow-grid" id="flowGrid"></div>
     </section>
 
     <div class="foot" id="foot"></div>
@@ -537,11 +554,29 @@ document.getElementById('expandAll').onclick=()=>{allOpen=!allOpen;
 
 document.getElementById('foot').innerHTML=`AQ Metro &lt;&gt; TrianglZ · Phase 1 GTM Roadmap · Prepared by Zeyad Eshra — AQ Metro Product Manager`;
 
-const UPDATED=new Date(2026,7,9);
+const UPDATED=new Date(2026,7,12);
 const updStr=UPDATED.getDate()+' '+MN[UPDATED.getMonth()]+' '+UPDATED.getFullYear();
 document.getElementById('updated').textContent='Updated '+updStr;
 document.getElementById('updPill').textContent='Updated '+updStr;
-setTheme('dark');renderHome();renderReleases();renderEpics();
+const FLOWS=[
+ {n:1,name:'AQM-Splash & Onboarding', sub:'App launch, language init, guest access & registration entry', url:'https://drive.google.com/file/d/122-yhM7bj4HuzhIvvn5-pVjSNjlxk_wY/view'},
+ {n:2,name:'AQM-Home Screen', sub:'Dashboard, greeting & bottom navigation', url:'https://drive.google.com/file/d/1315BUgl9f5vzScQpqOWOT0viggIfQqgg/view'},
+ {n:3,name:'AQM-Stations', sub:'Station list, nearest station, offline cache & directions', url:'https://drive.google.com/file/d/1A_miRD83JUs1WtIGwXOo9Kcxw9-pYYbw/view'},
+ {n:4,name:'AQM-Purchase ticket flow', sub:'Book a ticket → in-app payment → confirmation', url:'https://drive.google.com/file/d/10mv0Q8ZXGXgCyqXQngU9aqIJ8BOspkdz/view'},
+ {n:5,name:'AQM-Tickets', sub:'QR ticket wallet, status, share & buy again', url:'https://drive.google.com/file/d/1W8Gpw-j1cNc-V1k9QYbc81w1OkWO2n1t/view'},
+ {n:6,name:'AQM-CSC_Card', sub:'CSC card linking, details, multi-card & balance top-up', url:'https://drive.google.com/file/d/1irNYHZWLYZdSR_Q_Cmw4nJhjoKGbyxHr/view'},
+ {n:7,name:'AQM-Profile&Settings', sub:'Profile, settings, support, notifications & account', url:'https://drive.google.com/file/d/1moovgHXj3V81AQOntlLBG5KAZ05g7cne/view'},
+];
+function renderFinalUI(){
+ document.getElementById('flowGrid').innerHTML=FLOWS.map(fl=>
+  `<div class="flow-card">
+    <div class="flow-top"><div class="flow-num">${fl.n}</div><div class="flow-name">${fl.name}</div></div>
+    <div class="flow-sub">${fl.sub}</div>
+    <a class="flow-cta" href="${fl.url}" target="_blank" rel="noopener">Open flow (PDF)
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  </div>`).join('');
+}
+setTheme('dark');renderHome();renderReleases();renderEpics();renderFinalUI();
 </script>
 </body>
 </html>
