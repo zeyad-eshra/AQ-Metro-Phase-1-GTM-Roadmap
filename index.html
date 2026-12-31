@@ -8,7 +8,7 @@
 :root{
   --navy:#1A3C71; --navy2:#243F61; --orange:#F5901F; --orange-d:#c2410c;
   --be:#2e5a9e; --ios:#3b82c4; --and:#1f9d74; --tc:#d9a441; --exec:#F5901F; --bug:#8a94a6; --retest:#c2410c; --buffer:#b8c2d1;
-  --r1:#F5901F; --r2:#e0612a; --r3:#1A3C71; --go:#1f9d74;
+  --r1:#F5901F; --r2:#e0612a; --r3:#1A3C71; --r4:#2f7fa8; --go:#1f9d74;
 }
 [data-theme="dark"]{
   --bg:#091320; --panel:#0e1c30; --panel2:#13253c; --panel3:#0b1728;
@@ -35,6 +35,11 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .nav-item:hover{background:var(--panel2);color:var(--text)}
 .nav-item.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-color:var(--navy2);box-shadow:0 4px 14px rgba(26,60,113,.35)}
 .nav-item .ic{width:18px;height:18px;opacity:.8;flex-shrink:0}
+.nav-chev{width:14px;height:14px;margin-left:auto;transition:.2s;opacity:.7}
+#navArchive.open .nav-chev{transform:rotate(90deg)}
+.nav-sub{display:none;margin-left:20px;padding-left:8px;border-left:1px solid var(--border2)}
+.nav-sub.open{display:block}
+.nav-item.sub{font-size:12px;padding:9px 11px}
 .side-foot{padding:16px;border-top:1px solid var(--border)}
 .tr-mark{height:46px;width:auto;display:block;margin:2px auto 4px}
 .theme-btn{margin-top:12px;width:100%;border:1px solid var(--border2);background:var(--panel2);color:var(--muted);border-radius:8px;padding:8px;cursor:pointer;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px}
@@ -67,6 +72,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .rel-card.r1 .rc-top{background:linear-gradient(135deg,#F5901F,#e0612a)}
 .rel-card.r2 .rc-top{background:linear-gradient(135deg,#e0612a,#b8410c)}
 .rel-card.r3 .rc-top{background:linear-gradient(135deg,#1A3C71,#243F61)}
+.rel-card.r4 .rc-top{background:linear-gradient(135deg,#2f7fa8,#1d5876)}
 .rel-card.go .rc-top{background:linear-gradient(135deg,#1f9d74,#0f7a58)}
 .rc-tag{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.9}
 .rc-name{font-size:15px;font-weight:800;margin-top:3px}
@@ -129,6 +135,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .rel-block.r1 .rb-head{background:linear-gradient(120deg,#F5901F,#e0612a)}
 .rel-block.r2 .rb-head{background:linear-gradient(120deg,#e0612a,#b8410c)}
 .rel-block.r3 .rb-head{background:linear-gradient(120deg,#1A3C71,#243F61)}
+.rel-block.r4 .rb-head{background:linear-gradient(120deg,#2f7fa8,#1d5876)}
 .rel-block.go .rb-head{background:linear-gradient(120deg,#1f9d74,#0f7a58)}
 .rb-head .h-l .tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
 .rb-head .h-l .nm{font-size:18px;font-weight:800;margin-top:2px}
@@ -137,7 +144,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .rb-head .h-r .dt{font-size:19px;font-weight:800}
 .rb-detail{padding:13px 20px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--border);line-height:1.6;background:var(--panel2)}
 .rb-detail b{color:var(--text)}
-.subrel{padding:6px 12px}
+.subrel{padding:6px 12px;overflow-x:auto}
 .subrel table{width:100%;border-collapse:collapse}
 .subrel th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border)}
 .subrel td{padding:9px 10px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
@@ -160,6 +167,18 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .rtag.R1{background:rgba(245,144,31,.16);color:var(--orange);border:1px solid rgba(245,144,31,.4)}
 .rtag.R2{background:rgba(224,97,42,.16);color:#e0612a;border:1px solid rgba(224,97,42,.4)}
 .rtag.R3{background:rgba(46,90,158,.16);color:var(--be);border:1px solid rgba(46,90,158,.4)}
+.rtag.R4{background:rgba(47,127,168,.16);color:var(--ios);border:1px solid rgba(47,127,168,.45)}
+.rc-plan{font-size:11px;font-weight:600;margin-top:3px;opacity:.92}
+.rc-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stag{font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:20px;letter-spacing:.04em;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
+.pchip{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:5px;white-space:nowrap;border:1px solid}
+.pchip.must{background:rgba(245,144,31,.14);color:var(--orange);border-color:rgba(245,144,31,.45)}
+.pchip.should{background:rgba(59,130,196,.14);color:var(--ios);border-color:rgba(59,130,196,.45)}
+.pchip.nice{background:var(--panel3);color:var(--muted);border-color:var(--border2)}
+.rdis{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+.tbd{color:var(--muted)}
+.sgrp{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 18px 7px 20px;font-size:11.5px;font-weight:700;background:var(--panel3);border-bottom:1px solid var(--border)}
+.epic-h .ed .dp{font-size:10.5px;color:var(--faint);margin-top:1px}
 .epic-h .ed{text-align:right;flex-shrink:0}
 .epic-h .ed .dl{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
 .epic-h .ed .dv{font-size:13px;font-weight:800}
@@ -178,6 +197,11 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
 .bchip.due{background:rgba(245,144,31,.14);color:var(--orange);border-color:rgba(245,144,31,.4)}
 .bchip.mob{background:rgba(59,130,196,.14);color:var(--ios);border-color:rgba(59,130,196,.4)}
 .bchip.await{background:rgba(225,29,72,.13);color:var(--today);border-color:rgba(225,29,72,.4)}
+.fhero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#1A3C71,#243F61);border-radius:14px;box-shadow:var(--shadow);padding:24px 26px;margin-bottom:18px;color:#fff}
+.fhero .ft{flex:1;min-width:240px}
+.fhero h3{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-top:9px}
+.fhero p{font-size:12.5px;line-height:1.55;margin-top:5px;opacity:.9;max-width:620px}
+.fhero .flow-cta{font-size:13.5px;padding:12px 20px}
 .flow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .flow-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:.16s;position:relative;overflow:hidden}
 .flow-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--navy),var(--orange))}
@@ -211,10 +235,11 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
     </div>
     <nav class="nav" id="nav">
       <div class="nav-item active" data-tab="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</div>
-      <div class="nav-item" data-tab="gantt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h11M3 12h16M3 19h8"/></svg>Detailed Gantt</div>
       <div class="nav-item" data-tab="releases"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v5H4zM4 15h16v5H4zM8 9v6"/></svg>Releases Breakdown</div>
       <div class="nav-item" data-tab="epics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Epics Breakdown</div>
       <div class="nav-item" data-tab="finalui"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>Final UI</div>
+      <div class="nav-item" id="navArchive"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg>Archive<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+      <div class="nav-sub" id="navArchiveSub"><div class="nav-item sub" data-tab="gantt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h11M3 12h16M3 19h8"/></svg>Detailed Gantt</div></div>
     </nav>
     <div class="side-foot">
       <img id="trlogo" class="tr-mark" src="" alt="Developed by TrianglZ">
@@ -225,7 +250,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
   <main class="main">
     <section class="section show" id="home">
       <div class="topbar">
-        <div><h2>Phase 1 — GTM Roadmap</h2><div class="sub">AQ Metro Mobile App · BE → Mobile → QC (sequential pipeline) · RSD v1.3 — 8 epics · 43 stories</div></div>
+        <div><h2>Phase 1 — GTM Roadmap</h2><div class="sub">AQ Metro Mobile App · BE → Mobile → QC (sequential pipeline) · RSD v1.3 — 8 epics · 43 stories, plus Epic 9 Injected Modules</div></div>
         <div class="pills">
           <span class="pill navy">BE T₀ · 24 Jun 2026</span>
           <span class="pill orange">Mobile &amp; QC T₀ · 4 Aug 2026</span>
@@ -236,16 +261,16 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
       <div class="kpis" id="homeKpis"></div>
       <div class="sec-t">Key Release Dates</div>
       <div class="rel-cards" id="homeRel"></div>
-      <div class="sec-t">Critical Path &amp; Open Items</div>
+      <div class="sec-t">Priorities &amp; Open Items</div>
       <div class="notes">
-        <div class="note crit"><span class="ni">◆</span><span><b>Mobile is the shared bottleneck.</b> One mobile team both builds and fixes: it develops the next epic while QC tests the current one, then pauses the build to do that epic's 2-day (post-exec) and 1-day (post-retest) fixes before resuming. Because fixes and dev share the same team, every fix nudges the whole build stream out. A second dev per platform (parallel epics) is the biggest lever to pull dates in.</span></div>
-        <div class="note warn"><span class="ni">⚠</span><span><b>Mastercard SDK — Epic 4.</b> All 3 payment stories are blocked until the SDK arrives. Epics 3 &amp; 5 are isolated so they build/QC-close against the BE ticket-generation workaround meanwhile.</span></div>
-        <div class="note info"><span class="ni">◷</span><span><b>BE readiness &amp; METRO-14 consent.</b> In the sequential plan BE readiness (through 20 Aug) lands well before mobile reaches those epics, so BE no longer binds. METRO-14 (consent storage, awaiting the National Transportation Authority) is the one open item with no date.</span></div>
+        <div class="note warn"><span class="ni">⚑</span><span><b>Release 4 priorities.</b> We commit to the <b>Must Have</b> items. <b>Should Have</b> items depend on when the Must Haves are finalized. <b>Nice to Have</b> items come last, after all other requirements are closed.</span></div>
+        <div class="note info"><span class="ni">◷</span><span><b>Open items for Release 4.</b> The team's estimation for the remaining sub-releases, the Zones design updates, and the My Orders &amp; Card Details discussion. Release 4 and Release 5 dates stay TBD until these are closed.</span></div>
       </div>
     </section>
 
     <section class="section" id="gantt">
       <div class="topbar"><div><h2>Detailed Gantt</h2><div class="sub">Sequential BE → Mobile → QC. Calendar time · Sun–Thu week · 25 Aug holiday shown · scroll horizontally →</div></div></div>
+      <div class="note warn" style="margin-bottom:16px"><span class="ni">⚠</span><span><b>Pre-development plan.</b> This plan was prepared before development started. Some dates changed later based on updates and dependencies. See <b style="cursor:pointer;text-decoration:underline" onclick="showTab('releases')">Releases Breakdown</b> for the actual delivery dates.</span></div>
       <div class="legend" id="ganttLegend"></div>
       <div class="gantt-wrap"><div class="gantt" id="ganttChart"></div></div>
       <div class="notes" style="margin-top:16px">
@@ -255,18 +280,24 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);colo
     </section>
 
     <section class="section" id="releases">
-      <div class="topbar"><div><h2>Releases Breakdown</h2><div class="sub">4 releases · each epic ships as a sub-release (V-tag) on its own delivery date · release date = last sub-release in scope.</div></div></div>
+      <div class="topbar"><div><h2>Releases Breakdown</h2><div class="sub">5 releases · each sub-release (V-tag) has its own delivery date · finalized releases show the planned and the actual delivered date.</div></div></div>
       <div id="relBlocks"></div>
     </section>
 
     <section class="section" id="epics">
-      <div class="topbar"><div><h2>Epics Breakdown</h2><div class="sub">8 epics · 43 stories · METRO Jira project. Click an epic to expand its stories.</div></div>
+      <div class="topbar"><div><h2>Epics Breakdown</h2><div class="sub">9 epics · 55 stories (43 agreed + 12 injected) · METRO Jira project. Click an epic to expand its stories.</div></div>
       <div class="pills"><span class="pill navy" id="expandAll" style="cursor:pointer">Expand all</span></div></div>
       <div id="epicList"></div>
     </section>
 
     <section class="section" id="finalui">
       <div class="topbar"><div><h2>Final UI</h2><div class="sub">Key app flows — approved UI. Open any flow's full screens (PDF) in Google Drive.</div></div></div>
+      <div class="fhero">
+        <div class="ft"><span class="stag">Finalized design</span><h3>AQ Metro — Final Design in Figma</h3>
+          <p>This is the finalized design of the app. Please use it as the reference for any needed review.</p></div>
+        <a class="flow-cta" href="https://www.figma.com/design/7FKwjqQf47MPCgUOYKZS2R/AQ-Metro-%7C-Final?node-id=0-1&amp;t=edrH9tQfitIDnJGd-1" target="_blank" rel="noopener">Open in Figma
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
       <div class="flow-grid" id="flowGrid"></div>
     </section>
 
@@ -301,7 +332,7 @@ const EPICS=[
  {n:1,ek:'METRO-9', nm:'Onboarding, Access & Profile', rel:'R1', ver:'V1.1.0', be:[2026,7,4],  bl:'Live', ios:10,and:11, exec:1230,retest:144,tcs:1035,
    st:[['METRO-10','Splash Screen & Language Initialization','mob'],['METRO-11','Guest Access & Optional Email Sign-In','live'],['METRO-12','Onboarding Carousel','mob'],['METRO-13','External Registration Portal Redirect','live'],['METRO-14','Terms & Privacy Policy Consent','await'],['METRO-15','Location Permission Request & Re-Prompt','mob'],['METRO-16','More Screen','mob'],['METRO-17','Language Toggle — Arabic / English','mob'],['METRO-18','Profile View & Edit','live'],['METRO-19','Session Handling & Secure Logout','live']]},
  {n:2,ek:'METRO-42',nm:'Home & Station Discovery', rel:'R1', ver:'V1.2.0', be:[2026,7,4],  bl:'Live', ios:11,and:11, exec:600,retest:75,tcs:510,
-   st:[['METRO-45','Home Screen Shell & Greeting','mob'],['METRO-46','Bottom Navigation','mob'],['METRO-47','Station List, Nearest Station & Offline Cache','live'],['METRO-43','Station Directions Deep Link','mob'],['METRO-44','Map & List View Toggle (conditional)','mob']]},
+   st:[['METRO-45','Home Screen Shell & Greeting','mob'],['METRO-46','Bottom Navigation','mob'],['METRO-47','Station List, Nearest Station & Offline Cache','live'],['METRO-43','Station Directions Deep Link','mob']]},
  {n:3,ek:'METRO-48',nm:'Ticket Purchase', rel:'R1', ver:'V1.3.0', be:[2026,7,20], bl:'Due 20 Aug', ios:6,and:5, exec:420,retest:76.5,tcs:315,
    st:[['METRO-49','Book a Ticket Widget on Home','due20'],['METRO-50','Ticket Purchase Screen','due20']]},
  {n:4,ek:'METRO-51',nm:'Payment Integration', rel:'R1', ver:'V1.4.0', be:[2026,7,20], bl:'Due 20 Aug', ios:5,and:5, exec:330,retest:33,tcs:255,
@@ -315,6 +346,28 @@ const EPICS=[
  {n:8,ek:'METRO-71',nm:'CSC Subscription Management', rel:'R3', ver:'V3.1.0', be:[2026,7,20], bl:'Due 20 Aug', ios:3,and:5, exec:540,retest:81,tcs:405,
    st:[['METRO-72','Subscription Plans & Purchase','due20'],['METRO-73','Subscriptions List — Active & Expired','due20'],['METRO-74','Buy Again from Expired Subscription','due20']]},
 ];
+/* Actual delivery dates, per the delivery reports shared with the client. Planned dates stay as computed by the plan below. */
+const ACTUAL={1:[2026,8,23],2:[2026,9,20],3:[2026,9,27],4:[2026,10,3],5:[2026,10,11],6:[2026,11,3],7:[2026,11,3],8:[2026,11,27]};
+const PRI={must:'Must Have',should:'Should Have',nice:'Nice to Have'};
+/* Epic 9 is kept out of EPICS so the pre-development Gantt stays unchanged. */
+const EPIC9={n:9,ek:'METRO-547',nm:'Injected Modules',rel:'R4',subs:[
+ {ver:'V4.1.0',nm:'Tickets',pri:'must',dis:'Committed. Date to be confirmed after the team\'s estimation.',
+  st:[['METRO-517','Ticket Status Reflection — Valid, Checked In, Checked Out & Expired'],['METRO-518','Ticket Expiry Heads-Up Pop-up on Proceed to Payment']]},
+ {ver:'V4.2.0',nm:'Zones & Map',pri:'must',dis:'Committed. Date to be confirmed after the team\'s estimation.',
+  st:[['METRO-548','Zones Handling'],['METRO-617','Zones Update on Stations List'],['METRO-44','Map & List View Toggle']]},
+ {ver:'V4.3.0',nm:'Orders & Card Details',pri:'must',dis:'Committed. Date to be confirmed after the team\'s estimation.',
+  st:[['METRO-520','My Orders List'],['METRO-549','Reflection on Card Subscriptions'],['METRO-519','Latest Card Top-Up Order on Card Details']]},
+ {ver:'V4.4.0',nm:'Profile & Account',pri:'should',dis:'Depends on when the Must Haves are finalized.',
+  st:[['METRO-550','Profile Enhancements — Backend Updates (Nationality, City, Address)'],['METRO-619','Guest Sync to Registration']]},
+ {ver:'V4.5.0',nm:'Expiry & Card Extras',pri:'nice',dis:'Comes last, after all other requirements are closed.',
+  st:[['METRO-551','Subscription Expiry Heads-Up'],['METRO-552','Card Expiry Heads-Up Pop-up on Top-Up'],['METRO-553','Card Info Button']]},
+]};
+const GTM=[
+ {ver:'V5.1.0',nm:'Bug Fixes & Enhancements',sc:'All releases'},
+ {ver:'V5.2.0',nm:'Full-App Regression',sc:'All epics'},
+ {ver:'V5.3.0',nm:'Store Submission',sc:'App Store & Google Play'},
+];
+const GTM_DIS='Starts after the committed Release 4 items are closed. Date to be confirmed.';
 const JIRA='https://trianglz.atlassian.net/browse/';
 
 /* Two real resources, day-by-day, preemptive.
@@ -364,21 +417,24 @@ EPICS.forEach(e=>{const i=e.n;
   e.f2DaysArr=TK['f2'+i].days; e.rtDaysArr=TK['rt'+i].days; e.f1DaysArr=TK['f1'+i].days; e.bfDaysArr=TK['bf'+i].days;
   e.iosDaysArr=e.devDaysArr.slice(0,e.ios); e.andDaysArr=e.devDaysArr.slice(0,e.and);
   e.start=e.devDaysArr[0]; e.mobDeliv=dayAfter(e.devDaysArr[e.devDaysArr.length-1]);
-  e.delivery=e.bfDaysArr[e.bfDaysArr.length-1];
+  e.delivery=e.bfDaysArr[e.bfDaysArr.length-1]; e.actual=new Date(...ACTUAL[e.n]);
 });
 const R1=EPICS.filter(e=>e.rel==='R1').reduce((m,e)=>maxD(m,e.delivery),new Date(2000,0,1));
 const R2=EPICS.filter(e=>e.rel==='R2').reduce((m,e)=>maxD(m,e.delivery),new Date(2000,0,1));
 const R3=EPICS.filter(e=>e.rel==='R3').reduce((m,e)=>maxD(m,e.delivery),new Date(2000,0,1));
-const STORE=plusMonth(R3);
+const STORE=plusMonth(R3); // pre-development plan date, used by the Gantt only
+const actualOf=ns=>EPICS.filter(e=>ns.includes(e.n)).reduce((m,e)=>maxD(m,e.actual),new Date(2000,0,1));
 const RELEASES=[
  {id:'r1',cls:'r1',tag:'Release 1',name:'Ticketing Core',date:R1,epics:[1,2,3,4,5],
-  detail:'The core ticketing experience end-to-end: onboarding, station discovery, ticket purchase, in-app payment and the QR ticket wallet. Ships the app\'s primary value — buy a QR ticket and travel — for guests and registered users. Closes the language module, the account-state model and the ticket cache. Epic 4 payment is gated by the Mastercard SDK.'},
+  detail:'The core ticketing experience end-to-end: onboarding, station discovery, ticket purchase, in-app payment and the QR ticket wallet. Ships the app\'s primary value — buy a QR ticket and travel — for guests and registered users. Closes the language module, the account-state model and the ticket cache. The Map View story (METRO-44) moved from Epic 2 to Release 4.'},
  {id:'r2',cls:'r2',tag:'Release 2',name:'CSC Card',date:R2,epics:[6,7],
   detail:'Support, settings, notifications and account deletion (Epic 6), plus CSC card control — eligibility, linking, details, multi-card and balance top-up (Epic 7). The Card tab is the only blocking registration gate in the app. Top-up reuses the Epic 4 payment WebView; CSC balance is the only cached CSC data.'},
  {id:'r3',cls:'r3',tag:'Release 3',name:'Subscriptions',date:R3,epics:[8],
-  detail:'CSC subscription plan discovery, purchase, history and repurchase (Epic 8), entered from Card Details. Expired subscriptions are retained indefinitely so Buy Again survives. Conditional scope (Virtual CSC Card, CSC balance as payment source) is a Week-16 business decision, not yet in RSD v1.3.'},
- {id:'go',cls:'go',tag:'Store Submission',name:'App Store & Google Play',date:STORE,epics:[],
-  detail:'Set one month after R3 delivery. This window covers the full-app regression across all 8 epics, performance and security hardening, store metadata and privacy declarations, packaging, and App Store / Google Play submission &amp; review. Marks public launch readiness for Phase 1.'},
+  detail:'CSC subscription plan discovery, purchase, history and repurchase (Epic 8), entered from Card Details. Expired subscriptions are retained indefinitely so Buy Again survives. <b>Closes the epics agreed in discovery. Injected modules continue in Release 4.</b>'},
+ {id:'r4',cls:'r4',tag:'Release 4',name:'Injected Modules',status:'In progress',epics:[],
+  detail:'Modules added after the agreed discovery scope, plus the Map View moved from Epic 2. Tracked under <a class="ekey" href="'+JIRA+'METRO-547" target="_blank">METRO-547</a> · Epic 9. <b>We commit to the Must Have items.</b> Should Have items depend on when the Must Haves are finalized. Nice to Have items come last, after all other requirements are closed.'},
+ {id:'go',cls:'go',tag:'Release 5',name:'GTM',status:'Upcoming',epics:[],
+  detail:'Bug fixes and enhancements, the full-app regression across all epics, then App Store / Google Play submission &amp; review. Marks public launch readiness for Phase 1.'},
 ];
 
 function applyLogos(){const dark=document.documentElement.getAttribute('data-theme')==='dark';
@@ -389,31 +445,36 @@ function setTheme(t){document.documentElement.setAttribute('data-theme',t);
  document.getElementById('themeTx').textContent=dark?'Light mode':'Dark mode';applyLogos();}
 document.getElementById('themeBtn').onclick=()=>{const c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');};
 
-document.querySelectorAll('.nav-item').forEach(it=>it.onclick=()=>showTab(it.dataset.tab));
+document.querySelectorAll('.nav-item[data-tab]').forEach(it=>it.onclick=()=>showTab(it.dataset.tab));
+function toggleArchive(open){document.getElementById('navArchive').classList.toggle('open',open);document.getElementById('navArchiveSub').classList.toggle('open',open);}
+document.getElementById('navArchive').onclick=()=>toggleArchive(!document.getElementById('navArchive').classList.contains('open'));
 function showTab(id){
  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===id));
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));
  window.scrollTo({top:0,behavior:'smooth'});
- if(id==='gantt')renderGantt();
+ if(id==='gantt'){toggleArchive(true);renderGantt();}
 }
 
 function renderHome(){
  const totIos=EPICS.reduce((s,e)=>s+e.ios,0),totAnd=EPICS.reduce((s,e)=>s+e.and,0);
  const totQc=Math.ceil(EPICS.reduce((s,e)=>s+e.qcDays,0));
  const kpis=[
-  {c:'',l:'Epics',v:'8',s:'RSD v1.3 modules'},
-  {c:'o',l:'Stories',v:'43',s:'across 8 epics'},
-  {c:'g',l:'Releases',v:'4',s:'incl. Store Submission'},
-  {c:'',l:'Dev-days',v:totIos+' / '+totAnd,s:'iOS / Android'},
-  {c:'o',l:'QC-days',v:totQc,s:'@ 3 h/day'},
-  {c:'g',l:'Store Submission',v:fmt(STORE),s:STORE.getFullYear()+' · R3 + 1 month'},
+  {c:'',l:'Epics',v:'9',s:'8 agreed + 1 injected'},
+  {c:'o',l:'Stories',v:'55',s:'43 agreed + 12 injected'},
+  {c:'g',l:'Releases',v:'5',s:'3 delivered · incl. GTM'},
+  {c:'',l:'Dev-days',v:totIos+' / '+totAnd,s:'iOS / Android · agreed scope'},
+  {c:'o',l:'QC-days',v:totQc,s:'@ 3 h/day · agreed scope'},
+  {c:'g',l:'Store Submission',v:'TBD',s:'part of Release 5 · GTM'},
  ];
  document.getElementById('homeKpis').innerHTML=kpis.map(x=>`<div class="kpi ${x.c}"><div class="lab">${x.l}</div><div class="val">${x.v}</div><div class="sub">${x.s}</div></div>`).join('');
  document.getElementById('homeRel').innerHTML=RELEASES.map(r=>{
-  const eps=r.epics.map(n=>{const e=EPICS.find(x=>x.n===n);return `<div class="ep"><b>E${e.n}</b> ${e.nm}</div>`;}).join('')
-    ||`<div class="ep">Full-app regression · store prep &amp; submission</div>`;
+  const done=r.epics.length>0;
+  const eps=done?r.epics.map(n=>{const e=EPICS.find(x=>x.n===n);return `<div class="ep"><b>E${e.n}</b> ${e.nm}</div>`;}).join('')
+    :r.id==='r4'?EPIC9.subs.map(v=>`<div class="ep" style="justify-content:space-between;align-items:center"><span>${v.nm}</span><span class="pchip ${v.pri}">${PRI[v.pri]}</span></div>`).join('')
+    :GTM.map(v=>`<div class="ep">${v.nm}</div>`).join('');
   return `<div class="rel-card ${r.cls}" onclick="showTab('releases')">
-    <div class="rc-top"><div class="rc-tag">${r.tag}</div><div class="rc-name">${r.name}</div><div class="rc-date">${fmtL(r.date)}</div></div>
+    <div class="rc-top"><div class="rc-row"><div class="rc-tag">${r.tag}</div><span class="stag">${done?'Delivered':r.status}</span></div><div class="rc-name">${r.name}</div>
+      <div class="rc-date">${done?fmtL(actualOf(r.epics)):'TBD'}</div><div class="rc-plan">${done?'Planned: '+fmtL(r.date):'Date to be confirmed'}</div></div>
     <div class="rc-body">${eps}<div class="rc-arrow">View breakdown →</div></div></div>`;}).join('');
 }
 
@@ -515,38 +576,56 @@ function msDiamonds(){
 
 function renderReleases(){
  document.getElementById('relBlocks').innerHTML=RELEASES.map(r=>{
-  let rows;
-  if(r.epics.length){
+  const done=r.epics.length>0; let rows,head;
+  if(done){
+   head='<th>Sub-release</th><th>Epic</th><th>Scope</th><th>Planned</th><th>Delivered</th>';
    rows=r.epics.map(n=>{const e=EPICS.find(x=>x.n===n);
      return `<tr><td><span class="vchip">${e.ver}</span></td>
        <td><a class="ekey" href="${JIRA+e.ek}" target="_blank">${e.ek}</a> · <b>E${e.n}</b> ${e.nm}</td>
        <td>${e.st.length} stories</td>
-       <td><span class="dchip">${fmtL(e.delivery)}</span></td></tr>`;}).join('');
+       <td class="tbd">${fmtL(e.delivery)}</td>
+       <td><span class="dchip">${fmtL(e.actual)}</span></td></tr>`;}).join('');
+  }else if(r.id==='r4'){
+   head='<th>Sub-release</th><th>Module</th><th>Scope</th><th>Priority</th><th>Delivery</th>';
+   rows=EPIC9.subs.map(v=>`<tr><td><span class="vchip">${v.ver}</span></td>
+       <td><b>${v.nm}</b><div class="rdis">${v.dis}</div></td><td>${v.st.length} stories</td>
+       <td><span class="pchip ${v.pri}">${PRI[v.pri]}</span></td><td><span class="dchip">TBD</span></td></tr>`).join('');
   }else{
-   rows=`<tr><td><span class="vchip">V4.0.0</span></td><td><b>Store Submission</b> · App Store &amp; Google Play</td><td>Regression + store</td><td><span class="dchip">${fmtL(r.date)}</span></td></tr>`;
+   head='<th>Sub-release</th><th>Stage</th><th>Scope</th><th>Delivery</th>';
+   rows=GTM.map(v=>`<tr><td><span class="vchip">${v.ver}</span></td><td><b>${v.nm}</b><div class="rdis">${GTM_DIS}</div></td><td>${v.sc}</td><td><span class="dchip">TBD</span></td></tr>`).join('');
   }
   return `<div class="rel-block ${r.cls}">
-    <div class="rb-head"><div class="h-l"><div class="tag">${r.tag}</div><div class="nm">${r.name}</div></div>
-      <div class="h-r"><div class="dl">${r.epics.length?'Release date':'Submission date'}</div><div class="dt">${fmtL(r.date)}</div></div></div>
+    <div class="rb-head"><div class="h-l"><div class="tag">${r.tag} &nbsp;<span class="stag">${done?'Delivered':r.status}</span></div><div class="nm">${r.name}</div></div>
+      <div class="h-r"><div class="dl">${done?'Delivered':'Delivery date'}</div><div class="dt">${done?fmtL(actualOf(r.epics)):'TBD'}</div>${done?`<div class="rc-plan">Planned: ${fmtL(r.date)}</div>`:''}</div></div>
     <div class="rb-detail">${r.detail}</div>
-    <div class="subrel"><table><thead><tr><th>Sub-release</th><th>Epic</th><th>Scope</th><th>Delivery (sub-release date)</th></tr></thead>
+    <div class="subrel"><table><thead><tr>${head}</tr></thead>
       <tbody>${rows}</tbody></table></div></div>`;}).join('');
 }
 
-const BMAP={live:['live','BE Live'],due6:['due','BE Due 6 Aug'],due13:['due','BE Due 13 Aug'],due20:['due','BE Due 20 Aug'],mob:['mob','Mobile-only'],await:['await','Awaiting BE']};
 function renderEpics(){
  document.getElementById('epicList').innerHTML=EPICS.map(e=>{
-  const stories=e.st.map(s=>{const b=BMAP[s[2]];
+  const stories=e.st.map(s=>{const b=s[0]==='METRO-70'?['mob','Backend scope']:['live','Delivered'];
     return `<div class="story"><a class="sk" href="${JIRA+s[0]}" target="_blank">${s[0]}</a><span class="sn">${s[1]}</span><span class="bchip ${b[0]}">${b[1]}</span></div>`;}).join('');
   return `<div class="epic" id="ep${e.n}">
     <div class="epic-h" onclick="document.getElementById('ep${e.n}').classList.toggle('open')">
       <div class="enum">${e.n}</div>
       <div class="et"><div class="en">${e.nm} <span class="rtag ${e.rel}">${e.rel} · ${e.ver}</span></div>
         <div class="em"><a href="${JIRA+e.ek}" target="_blank">${e.ek}</a> · ${e.st.length} stories · iOS ${e.ios}d / Android ${e.and}d · QC ${Math.round(e.qcDays*10)/10}d</div></div>
-      <div class="ed"><div class="dl">Sub-release</div><div class="dv">${fmt(e.delivery)}</div></div>
+      <div class="ed"><div class="dl">Delivered</div><div class="dv">${fmtL(e.actual).slice(4)}</div><div class="dp">Planned ${fmtL(e.delivery).slice(4)}</div></div>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
-    </div><div class="stories">${stories}</div></div>`;}).join('');
+    </div><div class="stories">${stories}</div></div>`;}).join('')+epic9Html();
 }
+function epic9Html(){const e=EPIC9, n=e.subs.reduce((t,v)=>t+v.st.length,0);
+ const groups=e.subs.map(v=>`<div class="sgrp"><span class="vchip">${v.ver}</span>${v.nm}<span class="pchip ${v.pri}">${PRI[v.pri]}</span></div>`+
+  v.st.map(s=>`<div class="story"><a class="sk" href="${JIRA+s[0]}" target="_blank">${s[0]}</a><span class="sn">${s[1]}</span></div>`).join('')).join('');
+ return `<div class="epic" id="ep9">
+    <div class="epic-h" onclick="document.getElementById('ep9').classList.toggle('open')">
+      <div class="enum">9</div>
+      <div class="et"><div class="en">${e.nm} <span class="rtag R4">R4 · V4.1.0 – V4.5.0</span></div>
+        <div class="em"><a href="${JIRA+e.ek}" target="_blank">${e.ek}</a> · ${n} stories · estimation in progress</div></div>
+      <div class="ed"><div class="dl">Delivery</div><div class="dv">TBD</div></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+    </div><div class="stories">${groups}</div></div>`;}
 let allOpen=false;
 document.getElementById('expandAll').onclick=()=>{allOpen=!allOpen;
  document.querySelectorAll('.epic').forEach(e=>e.classList.toggle('open',allOpen));
@@ -554,7 +633,7 @@ document.getElementById('expandAll').onclick=()=>{allOpen=!allOpen;
 
 document.getElementById('foot').innerHTML=`AQ Metro &lt;&gt; TrianglZ · Phase 1 GTM Roadmap · Prepared by Zeyad Eshra — AQ Metro Product Manager`;
 
-const UPDATED=new Date(2026,7,12);
+const UPDATED=new Date(2026,11,31);
 const updStr=UPDATED.getDate()+' '+MN[UPDATED.getMonth()]+' '+UPDATED.getFullYear();
 document.getElementById('updated').textContent='Updated '+updStr;
 document.getElementById('updPill').textContent='Updated '+updStr;
